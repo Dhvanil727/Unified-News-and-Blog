@@ -1,0 +1,27 @@
+# .gitignore
+
+# C# / .NET
+bin/
+obj/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+.vscode/
+.idea/
+
+# Node.js / Frontend
+node_modules/
+dist/
+build/
+.npm/
+*.log
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
