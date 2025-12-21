@@ -131,18 +131,18 @@ services:
     networks:
       - news-net
 
-  blog-aggregator:
-    build:
-      context: ./Services/BlogAggregator
-      dockerfile: Dockerfile
-    container_name: blog-aggregator
-    environment:
-      - SPRING_RABBITMQ_HOST=rabbitmq
-    depends_on:
-      rabbitmq:
-        condition: service_healthy
-    networks:
-      - news-net
+#   blog-aggregator:
+#     build:
+#       context: ./Services/BlogAggregator
+#       dockerfile: Dockerfile
+#     container_name: blog-aggregator
+#     environment:
+#       - SPRING_RABBITMQ_HOST=rabbitmq
+#     depends_on:
+#       rabbitmq:
+#         condition: service_healthy
+#     networks:
+#       - news-net
 
   content-processor:
     build:

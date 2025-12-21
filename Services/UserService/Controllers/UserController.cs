@@ -50,7 +50,12 @@ public class UserController : ControllerBase
         if (userId == null) return Unauthorized();
 
         var prefs = await _context.UserPreferences.FindAsync(Guid.Parse(userId));
-        if (prefs == null) return NotFound();
+        if (prefs == null)
+        {
+            // Lazily create preferences if they don't exist
+            prefs = new UserPreferences { UserId = Guid.Parse(userId) };
+            _context.UserPreferences.Add(prefs);
+        }
 
         prefs.Categories = dto.Categories;
         prefs.Sources = dto.Sources;

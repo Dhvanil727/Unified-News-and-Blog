@@ -15,6 +15,7 @@ public class NewsFetcher
     public NewsFetcher(HttpClient httpClient, IConfiguration configuration, ILogger<NewsFetcher> logger)
     {
         _httpClient = httpClient;
+        _httpClient.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36");
         _logger = logger;
         _apiKey = configuration["NewsApi:Key"] ?? "mock-key";
 
@@ -57,6 +58,10 @@ public class NewsFetcher
                     {
                         foreach (var dto in newsResponse.Articles)
                         {
+                            // Map Source names to match Frontend Preferences if possible
+                            // NewsAPI returns source names like "TechCrunch", "ESPN", etc. usually.
+                            // We can normalize them if needed, but usually they are fine.
+                            
                             var article = new NewsArticle
                             {
                                 Title = dto.Title,
